@@ -115,7 +115,7 @@ test('recovers a draft, accepts a phone photo, rejects oversized photos, and sav
       await viewer.goto(process.env.E2E_BASE_URL);
       await viewer.getByLabel('Display name').fill('Photo validation viewer');
       await viewer.getByRole('button', { name: /save profile/i }).click();
-      await viewer.getByRole('button', { name: /join with code/i }).click();
+      await viewer.getByRole('button', { name: /join a derby/i }).click();
       await viewer.getByLabel('Invite code').fill(inviteCode);
       await viewer.getByRole('button', { name: 'Join derby', exact: true }).click();
       const remotePhoto = viewer.locator('.catch-card').filter({ hasText: 'Draft survives the camera handoff' }).locator('img');

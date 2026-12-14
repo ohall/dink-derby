@@ -34,8 +34,9 @@ test('logs exactly one fish in a count derby without requiring a measurement or 
   await page.getByRole('button', { name: /create derby/i }).click();
 
   await page.getByRole('button', { name: /log a catch/i }).first().click();
-  await expect(page.getByText('This catch adds one fish to your total.')).toBeVisible();
-  await page.getByText('Note & location', { exact: false }).click();
+  await expect(page.getByText('No measurement needed. Tap Save catch to add it.')).toBeVisible();
+  await expect(page.getByRole('spinbutton')).toHaveCount(0);
+  await page.getByText('Add a note', { exact: false }).click();
   await page.getByLabel('Note').fill('No measurement or photo.');
   await page.getByRole('button', { name: 'Save catch' }).click();
 
@@ -56,7 +57,7 @@ test('saves a catch with its photo while offline and restores it after reload', 
   await page.locator('input[type="file"]').setInputFiles(testPhoto);
   await page.getByLabel('Length').fill('21.25');
   await page.getByLabel('Species').fill('Smallmouth bass');
-  await page.getByText('Note & location', { exact: false }).click();
+  await page.getByText('Add a note', { exact: false }).click();
   await page.getByLabel('Note').fill('Saved with zero bars.');
   await page.getByRole('button', { name: 'Save catch' }).click();
 

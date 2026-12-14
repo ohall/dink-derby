@@ -32,7 +32,7 @@ test('two anglers exercise the full derby feature surface', async ({ browser }) 
 
   // 2. Joiner signs up with that code.
   await onboard(joiner, 'Joining Angler');
-  await joiner.getByRole('button', { name: /join with code/i }).click();
+  await joiner.getByRole('button', { name: /join a derby/i }).click();
   await joiner.getByLabel('Invite code').fill(inviteCode);
   await joiner.getByRole('button', { name: /join derby/i }).click();
   await expect(joiner.getByRole('heading', { name: 'Multi User Smoke Test' })).toBeVisible();
@@ -42,7 +42,7 @@ test('two anglers exercise the full derby feature surface', async ({ browser }) 
   await creator.locator('input[type="file"]').setInputFiles(testPhoto);
   await creator.getByLabel('Length').fill('21.25');
   await creator.getByLabel('Species').fill('Smallmouth bass');
-  await creator.getByText('Note & location', { exact: false }).click();
+  await creator.getByText('Add a note', { exact: false }).click();
   await creator.getByLabel('Note').fill('Two-user test catch.');
   await creator.getByRole('button', { name: 'Save catch' }).click();
   await expect(creator.locator('.catch-card').filter({ hasText: 'Two-user test catch.' })).toContainText('21.25');
@@ -62,7 +62,7 @@ test('two anglers exercise the full derby feature surface', async ({ browser }) 
   await joiner.getByRole('button', { name: /log a catch/i }).first().click();
   await joiner.getByLabel('Length').fill('19.5');
   await joiner.getByLabel('Species').fill('Largemouth bass');
-  await joiner.getByText('Note & location', { exact: false }).click();
+  await joiner.getByText('Add a note', { exact: false }).click();
   await joiner.getByLabel('Note').fill('Joiner blows the whistle.');
   await joiner.getByRole('button', { name: 'Save catch' }).click();
   await expect(joiner.locator('.catch-card').filter({ hasText: 'Joiner blows the whistle.' })).toContainText('19.5');
